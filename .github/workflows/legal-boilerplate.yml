@@ -18,7 +18,7 @@ jobs:
             let staffContributors = ['herber', 'RahmeKarim', 'metorial-bot', 'mikolaj-debicki', 'vnxdev', 'miki-debicki', 'dependabot[bot]'];
             let prAuthor = context.payload.pull_request.user.login;
 
-            if (staffContributors.includes(prAuthor)) {
+            if (staffContributors.includes(prAuthor) || prAuthor.endsWith('[bot]')) {
               console.log(`Skipping legal check: ${prAuthor} is in staff list.`);
               return;
             }
